@@ -38,3 +38,14 @@ The API runs at http://localhost:4000. SQLite creates `backend/data/blog.db` aut
 
 ## Security notes
 Passwords are hashed with bcrypt and API sessions use signed JWTs. Never commit a real `.env` file. Before public production deployment, use HTTPS, a strong secret, rate limiting, stricter origin configuration and database backups.
+
+
+## Deployment
+
+### Frontend — GitHub Pages
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. Every push to `main` builds and deploys the Vite frontend.
+
+### Backend — Render
+The repository includes a `render.yaml` Blueprint. In Render, choose **New → Blueprint**, connect this repository, and apply the blueprint. It creates the Express API with a generated JWT secret and a health check at `/api/health`. The expected service URL is `https://blog-platform-comments-api.onrender.com`; if Render assigns a different URL, set the repository Actions variable `VITE_API_URL` to `https://YOUR-API-HOST/api` under **Settings → Secrets and variables → Actions → Variables**, then rerun the Pages workflow.
+
+**Database note:** this starter uses a local SQLite file. On Render's free service filesystem, data may be lost when the service restarts or redeploys. Use a persistent disk or managed database for production data.
